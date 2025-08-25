@@ -58,10 +58,9 @@ public class AdminController {
 
     @GetMapping(value = "/user")
     public String showUser(Principal principal, Model model) {
-        String username = principal.getName();
-        User user = userService.getUserByUsername(username);
-        model.addAttribute("user", user);
+        model.addAttribute("user", userService.getUserByUsername(principal.getName()));
         return "user";
     }
 
 }
+
